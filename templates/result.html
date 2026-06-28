@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+{% block title %}{{ weather.city }} — Skyfolk{% endblock %}
+
+{% block body %}
+<div class="shell">
+
+  <!-- summary + new search -->
+  <section class="panel">
+    <h1 class="brand">{{ weather.city }}</h1>
+    <p class="tagline">{{ weather.current.temp }}{{ weather.units }} ·
+       {{ weather.current.desc }}. Hover or scroll the bands to pull
+       through Morning → Night.</p>
+
+    <p class="hintline">Data: {{ weather.source }}.
+       Ask Sky (chat bubble) about umbrellas, layers or wind.</p>
+    {% include "_moodkey.html" %}
+    <a class="backlink" href="{{ url_for('index') }}">← Back home</a>
+  </section>
+
+  <!-- the band device -->
+  <section class="device" aria-label="{{ weather.city }} forecast">
+    <div class="statusbar"><span>Skyfolk</span><span id="clock">—</span></div>
+    <div class="topbar">
+      <form class="searchform topbar__search" action="{{ url_for('weather') }}" method="post">
+        <input name="city" placeholder="Search another city…"
+               value="" autocomplete="off">
+        <button type="submit">Go</button>
+      </form>
+    </div>
+
+    <div class="bands">
+      {% for b in weather.bands %}
+      <div class="band band--{{ b.key }} {{ 'active' if b.active }}" data-key="{{ b.key }}">
+        <div class="band__icon">{{ b.icon_svg|safe }}</div>
+        <div class="band__info">
+          <span class="band__label">{{ b.label }}</span>
+          <span class="band__temp">{% if b.temp > 0 %}+{% endif %}{{ b.temp }}°</span>
+          <span class="band__cond">{{ b.desc if b.desc is defined else b.condition }}</span>
+          {% if b.wind is defined %}
+          <span class="band__meta">Wind: {{ b.wind }}<br>Humidity: {{ b.humidity }}%</span>
+          {% endif %}
+        </div>
+        {% if b.hourly %}
+        <div class="band__hours">
+          {% for h in b.hourly %}
+          <div class="hourly__cell wx--{{ h.mood }}">
+            <span class="hourly__time">{{ h.time }}</span>
+            <span class="hourly__icon">{{ h.icon_svg|safe }}</span>
+            <span class="hourly__temp">{% if h.temp > 0 %}+{% endif %}{{ h.temp }}°</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <span class="band__dot"></span>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if weather.daily %}
+    <div class="daily">
+      <div class="daily__head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Daily forecast
+      </div>
+      <div class="daily__track">
+        {% for d in weather.daily %}
+        <div class="daily__cell">
+          <span class="daily__day">{{ d.day }}</span>
+          <span class="daily__icon">{{ d.icon_svg|safe }}</span>
+          <span class="daily__temp">{{ d.tmax }}°<small>{{ d.tmin }}°</small></span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{
+  "fallback": "I'm in demo mode without a live AI key right now, but I can still help with the basics. Search a city above and I'll read the conditions for you.",
+  "rules": [
+    {
+      "keywords": ["umbrella", "rain", "raining", "wet"],
+      "reply": "If the Day band shows Rain or Thunderstorm, take an umbrella. Tap a city above and I'll check the live conditions for you."
+    },
+    {
+      "keywords": ["tomorrow", "forecast", "next day", "week"],
+      "reply": "Multi-day forecasts need a live AI key. For now, the four bands show today's Morning, Day, Evening and Night at a glance — scroll through them."
+    },
+    {
+      "keywords": ["cold", "warm", "hot", "wear", "jacket", "clothes"],
+      "reply": "Quick rule of thumb: below 10° pack a jacket, 10-20° a light layer, above 25° dress cool and hydrate. Search your city to see today's range."
+    },
+    {
+      "keywords": ["wind", "windy"],
+      "reply": "Wind speed and direction show in the expanded Day band (e.g. 'N 5 mph'). Above ~20 mph it'll feel noticeably blustery."
+    },
+    {
+      "keywords": ["humidity", "humid", "muggy"],
+      "reply": "Humidity is in the Day band. Above ~70% the air feels muggy and sweat evaporates slowly; below ~30% it feels dry."
+    },
+    {
+      "keywords": ["hello", "hi", "hey", "help"],
+      "reply": "Hi! I'm Sky. Search a city above, then ask me things like 'do I need an umbrella?' or 'is it jacket weather?'."
+    },
+    {
+      "keywords": ["thanks", "thank you", "thx"],
+      "reply": "You're welcome! I'm happy to help with the weather."
+    },
+    {
+      "keywords": ["bye", "goodbye", "see you"],
+      "reply": "Goodbye! Come back anytime for a weather check."
+    },
+    {
+      "keywords": ["company", "owner", "developer", "author", "creator","developer","who made you","who created you"],
+      "reply": "I was created by a developer named LuckyRampei, who built this app to help people check the weather .A project of LuckyRampei, the app is open-source and available on GitHub. You can find more information about the developer and the project there."
+    }
+  ]
+}

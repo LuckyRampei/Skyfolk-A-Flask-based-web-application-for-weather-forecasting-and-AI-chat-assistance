@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Sky — Weather Chat{% endblock %}
+
+{# Standalone chat page: reuse the shared widget, centered and always open. #}
+
+{% block body %}
+<div class="chat-page">
+  <div class="chat-box open" id="chatBoxPage">
+    <div class="chat-head">
+      <div class="ttl">Sky <small>{{ ('on ' + last_city) if last_city else 'your weather assistant' }}</small></div>
+      <a href="{{ url_for('index') }}" style="color:#fff;text-decoration:none;font-size:18px;">&times;</a>
+    </div>
+    <div class="chat-log" id="chatLog">
+      {% for m in history %}
+        <div class="msg {{ 'user' if m.role=='user' else 'bot' }}">{{ m.content }}</div>
+      {% else %}
+        <div class="msg bot">Hi! I'm Sky. Ask me about today's conditions, whether to pack an umbrella, or what to wear.</div>
+      {% endfor %}
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Ask about the weather…" autocomplete="off" autofocus>
+      <button id="chatSend">Send</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{# hide the floating bubble on the dedicated chat page #}
+{% block chatwidget %}{% endblock %}

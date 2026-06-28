@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Skyfolk — Weather{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap (grid + reset); heavy theming lives in style.css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+  <!-- flat forest backdrop (echoes the original shot) -->
+  <div class="forest" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <!-- distant mountains -->
+      <polygon points="120,520 360,180 600,520" fill="#5E4348"/>
+      <polygon points="330,520 360,180 470,300" fill="#6B4E52"/>
+      <polygon points="300,300 360,235 420,300" fill="#7FA6A8"/>
+      <polygon points="700,540 980,210 1240,540" fill="#5E4348"/>
+      <polygon points="930,540 980,210 1100,330" fill="#6B4E52"/>
+      <polygon points="915,330 980,262 1045,330" fill="#7FA6A8"/>
+      <!-- soft blue drifts -->
+      <rect x="40" y="300" width="70" height="14" rx="7" fill="#5B8BB0" opacity=".8"/>
+      <rect x="760" y="280" width="80" height="14" rx="7" fill="#5B8BB0" opacity=".8"/>
+      <!-- pine trees -->
+      {% set pines = [[120,640,1.3],[230,690,1.0],[60,720,1.4],[900,650,1.2],[1040,700,1.0],[1130,640,1.3],[520,720,0.9],[660,690,1.1]] %}
+      {% for x, y, s in pines %}
+      <g transform="translate({{x}},{{y}}) scale({{s}})" fill="#33503F">
+        <rect x="-4" y="0" width="8" height="22" fill="#3E2F2C"/>
+        <polygon points="0,-70 -28,0 28,0"/>
+        <polygon points="0,-52 -22,-16 22,-16" fill="#3A5A47"/>
+        <polygon points="0,-34 -16,-2 16,-2"/>
+      </g>
+      {% endfor %}
+    </svg>
+  </div>
+
+  {% block body %}{% endblock %}
+
+  <!-- ---------- shared chatbot widget ---------- -->
+  {% block chatwidget %}
+  <button class="chat-fab" id="chatFab" aria-label="Open weather chat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/>
+    </svg>
+  </button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">
+      <div class="ttl">Sky <small>Your weather assistant</small></div>
+      <button id="chatClose" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-log" id="chatLog">
+      {% for m in history|default([]) %}
+        <div class="msg {{ 'user' if m.role=='user' else 'bot' }}">{{ m.content }}</div>
+      {% else %}
+        <div class="msg bot">Hi! Search a city, then ask me “do I need an umbrella?” or “is it jacket weather?”.</div>
+      {% endfor %}
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Ask about the weather…" autocomplete="off">
+      <button id="chatSend">Send</button>
+    </div>
+  </div>
+  {% endblock %}
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
