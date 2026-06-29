@@ -98,6 +98,12 @@ def create_app() -> Flask:
 
 app = create_app()
 
+# if __name__ == "__main__":
+#     # debug=True is for local development only.
+#     app.run(debug=True, host="127.0.0.1", port=5000)
 if __name__ == "__main__":
     # debug=True is for local development only.
-    app.run(debug=True, host="127.0.0.1", port=5000)
+    import os
+    port = int(os.environ.get("PORT", 5000))  # Render sets PORT automatically
+    app.run(debug=True, host="0.0.0.0", port=port)
+
