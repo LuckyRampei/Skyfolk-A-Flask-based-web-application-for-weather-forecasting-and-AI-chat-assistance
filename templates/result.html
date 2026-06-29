@@ -66,6 +66,7 @@
         {% for d in weather.daily %}
         <div class="daily__cell">
           <span class="daily__day">{{ d.day }}</span>
+          <span class="daily__date">{{ d.date }}</span>
           <span class="daily__icon">{{ d.icon_svg|safe }}</span>
           <span class="daily__temp">{{ d.tmax }}°<small>{{ d.tmin }}°</small></span>
         </div>

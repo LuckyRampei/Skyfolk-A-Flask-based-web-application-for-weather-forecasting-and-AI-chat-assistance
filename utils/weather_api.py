@@ -219,6 +219,7 @@ def _owm(city: str) -> dict:
             dcond = _dominant(info["conds"], info["conds"][0])
             daily.append({
                 "day": "Today" if dt == today else dt.strftime("%a"),
+                "date": dt.strftime("%b %d"),
                 "tmax": round(max(info["temps"])),
                 "tmin": round(min(info["temps"])),
                 "icon_svg": svg(icon_for(dcond, False)),
@@ -325,6 +326,7 @@ def _open_meteo(city: str) -> dict:
         cond = _wmo_to_condition(dy["weather_code"][i])
         daily.append({
             "day": "Today" if dt == today else dt.strftime("%a"),
+            "date": dt.strftime("%b %d"),
             "tmax": round(dy["temperature_2m_max"][i]),
             "tmin": round(dy["temperature_2m_min"][i]),
             "icon_svg": svg(icon_for(cond, False)),
